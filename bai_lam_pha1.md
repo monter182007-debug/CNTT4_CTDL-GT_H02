@@ -3,7 +3,7 @@
 - **Mã đề:** H02
 - **Họ tên: Thân Văn Minh Tuyến**
 - **Lớp: CNTT4**
-- **Link repository: **
+- **Link repository:** https://github.com/monter182007-debug/CNTT4_CTDL-GT_H02
 - **Hệ điều hành (Windows/macOS):Windows 10 Pro/2009/64-bit**
 - **Phiên bản Python (gõ `python --version`):Python 3.14.5**
 
@@ -11,9 +11,9 @@
 
 | Hàm              | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu)                                                                                 |
 | ----------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| tim_yeu_cau       | O(n)                                    | Vì ko có nó phải duyệt từ đầu đến cuối mảng để tìm                                  |
-| dem_yeu_cau_trung | O(n^2)                                  | Vì nó có 2 vòng for lồng nhau khi đếm                                                       |
-| kiem_tra_tat_ca   | O(n)                                    | Vì trường hợp xấu nhất vẫn phải đi duyệt từ đầu đế cuối nếu ko có phần tử nào |
+| tim_yeu_cau       | O(n)                                    | Trường hợp xấu nhất phải duyệt toàn bộ danh sách nếu mã cần tìm không có hoặc ở cuối danh sách. |
+| dem_yeu_cau_trung | O(n^2)                                  | Hàm so sánh từng cặp phần tử bằng hai vòng lặp lồng nhau. |
+| kiem_tra_tat_ca   | O(n)                                    | Trường hợp xấu nhất phải kiểm tra tất cả yêu cầu khi chúng đều có trạng thái `completed`. |
 
 ## Câu 2. Cài đặt hàng đợi bằng danh sách liên kết đơn
 
@@ -62,4 +62,4 @@ IndexError: string index out of range
 
 (Viết 1-2 câu – xoá dòng này)
 
-Vì nếu ko kiểm tra trường hợp độ dài <= 1 , thì nếu chuỗi rỗng hoặc chuỗi chẵn thì khi nó cắt 2 đầu ra kiểm tra thì sẽ ko tìm thấy Index đó
+Điều kiện `len(ma) == 1` không xử lý chuỗi rỗng. Với chuỗi có độ dài chẵn, việc cắt hai đầu liên tiếp có thể tạo ra chuỗi rỗng, sau đó truy cập `ma[0]` và `ma[-1]` gây `IndexError`; điều kiện đúng là `len(ma) <= 1`.

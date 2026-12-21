@@ -8,6 +8,13 @@ def kiem_tra():
     # Kiểm tra LinkedQueue
     q = LinkedQueue()
     q.enqueue("TC001")
+    assert q.to_list() == ["TC001"], "Lỗi enqueue() phần tử đầu tiên"
+    assert q.size() == 1, "Lỗi size() sau enqueue đầu tiên"
+    assert q.head is q.tail, "Lỗi head/tail sau enqueue đầu tiên"
+    assert q.dequeue() == "TC001", "Lỗi dequeue() phần tử duy nhất"
+    assert q.head is None and q.tail is None, "Lỗi head/tail sau khi lấy phần tử duy nhất"
+
+    q.enqueue("TC001")
     q.enqueue("TC002")
     assert q.size() == 2, "Lỗi size() sau enqueue"
     assert q.dequeue() == "TC001", "Lỗi dequeue()"
@@ -22,6 +29,11 @@ def kiem_tra():
     assert ql.ds_yeu_cau == ["TC001"], "Lỗi ds_yeu_cau sau hoan_tac()"
     assert ql.lam_lai() == "TC002", "Lỗi lam_lai()"
     assert ql.ds_yeu_cau == ["TC001", "TC002"], "Lỗi ds_yeu_cau sau lam_lai()"
+    assert ql.xoa_yeu_cau("TC001") is True, "Lỗi xoa_yeu_cau()"
+    assert ql.hoan_tac() == "TC001", "Lỗi hoan_tac() thao tác xóa"
+    assert ql.ds_yeu_cau == ["TC001", "TC002"], "Lỗi khôi phục yêu cầu đã xóa"
+    assert ql.lam_lai() == "TC001", "Lỗi lam_lai() thao tác xóa"
+    assert ql.ds_yeu_cau == ["TC002"], "Lỗi làm lại thao tác xóa"
 
     # Kiểm tra đệ quy
     assert tong_chi_phi([100, 200, 150]) == 450, "Lỗi tong_chi_phi()"

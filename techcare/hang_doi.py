@@ -38,9 +38,10 @@ class LinkedQueue:
         if self.head is None:
             self.head = new_node
             self.tail = new_node
-        self.tail.next = new_node
-        self.tail = new_node
-        self._size+=1
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+        self._size += 1
 
 
     def dequeue(self):
@@ -86,7 +87,7 @@ class LinkedQueue:
                 else:
                     prev.next = curr.next
 
-                self._size-=1
+                self._size -= 1
                 return True  # Dừng ngay -> đảm bảo trùng mã chỉ xóa node đầu tiên
 
             prev = curr

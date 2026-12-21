@@ -1,9 +1,9 @@
 # BÀI LÀM PHA 2 – HACKATHON 02 (TECHCARE)
 
 - **Mã đề:** H02
-- **Họ tên:**
-- **Lớp:**
-- **Link repository:**
+- **Họ tên:** Thân Văn Minh Tuyến
+- **Lớp:** CNTT4
+- **Link repository:** https://github.com/monter182007-debug/CNTT4_CTDL-GT_H02
 - **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):Gemini**
 - **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:[share.gemini.google/LjLqIo4tg8kN](https://share.gemini.google/LjLqIo4tg8kN)**
 
@@ -48,14 +48,14 @@ TH4. Hàng TC001, TC002; gọi huy_yeu_cau('TC999') (không có trong hàng)
 | TH3. Hủy phần tử cuối hàng rồi thêm phần tử mới     | Đúng     | Hủy `TC003` trả về `True`, còn `['TC001', 'TC002']`, `size() = 2`; sau khi `enqueue('TC004')` thành `['TC001', 'TC002', 'TC004']`, `size() = 3`, chứng tỏ con trỏ `tail` đã được cập nhật đúng. |
 | TH4. Hủy mã không tồn tại                                | Đúng     | Trả về`False`, giữ nguyên`['TC001', 'TC002']`,`size() = 2`,`head`và`tail`không bị sai lệch.                                                                                                                    |
 
-### O()b) Phân tích độ phức tạp của `huy_yeu_cau`
+### b) Phân tích độ phức tạp của `huy_yeu_cau`
 
 | Bước                                                                | Độ phức tạp (xấu nhất) | Lý do (một câu)                                                                   |
 | --------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
-| Tìm Node cần hủy                                                   | O(n)                         | Vì TH này t cần duyệt qua n phần tử                                            |
+| Tìm Node cần hủy                                                   | O(n)                         | Trong trường hợp xấu nhất phải duyệt qua tối đa n node. |
 | Gỡ Node khỏi danh sách liên kết (đã biết Node đứng trước) | O(1)                         | Chỉ cần cập nhật lại vài con trỏ liên kết                                   |
 | Tổng thể `huy_yeu_cau()`                                          | O(n)                         | Chi phí duyệt tìm O(n) chi phối tổng thời gian thực thi (O(n) + O(1) = O(n)). |
 
 Nếu sử dụng danh sách liên kết đôi thì độ phức tạp tổng thể có giảm không? Giải thích:
 
-**Không giảm** , vẫn là **O(n)** trong trường hợp xấu nhất. Danh sách liên kết đôi chỉ giúp thao tác gỡ Node khi **đã có sẵn tham chiếu/con trỏ tới Node đó** nhanh hơn (không cần duyệt ngược tìm Node đứng trước), nhưng bước **tìm kiếm theo mã yêu cầu** trong hàng đợi chưa được lập chỉ mục vẫn phải duyệt tuyến tính tối đa qua n phần tử.
+**Không giảm**, vẫn là **O(n)** trong trường hợp xấu nhất. Danh sách liên kết đôi chỉ giúp thao tác gỡ node khi **đã có sẵn tham chiếu tới node đó** nhanh hơn (không cần tìm node đứng trước), nhưng bước **tìm kiếm theo mã yêu cầu** trong hàng đợi chưa được lập chỉ mục vẫn phải duyệt tuyến tính tối đa qua n phần tử.
