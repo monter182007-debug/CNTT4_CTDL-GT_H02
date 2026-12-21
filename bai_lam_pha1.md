@@ -44,12 +44,12 @@
 > Mục a và phần sửa hàm ở mục b chấm trực tiếp trên file `techcare/de_quy.py`.
 
 - [X] tong_chi_phi
-- [ ] la_doi_xung (đã sửa trường hợp cơ sở)
+- [X] la_doi_xung (đã sửa trường hợp cơ sở)
 
 ### b) Chuỗi gây lỗi
 
 ```text
-(Ghi chuỗi gây lỗi vào đây – xoá dòng này)
+if len(ma) == 1:
 ```
 
 ### b) Tên lỗi Python báo

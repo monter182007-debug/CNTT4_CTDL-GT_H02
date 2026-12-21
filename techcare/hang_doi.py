@@ -47,11 +47,12 @@ class LinkedQueue:
         # HOAN_THIEN (Câu 2b)
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
+        value = self.head.value
         if self.head is self.tail:
             self.head = None
             self.tail = None
-        value = self.head.value
-        self.head = self.head.next
+        else:
+            self.head = self.head.next
         self._size -= 1
         return value
 
@@ -61,4 +62,35 @@ class LinkedQueue:
 
     def huy_yeu_cau(self, ma):
         # PHA_2 (Câu 6)
-        pass
+        # Trường hợp rỗng
+        if self.head is None:
+            return False
+
+        prev = None
+        curr = self.head
+
+        while curr is not None:
+            if curr.value == ma:
+                # 1. Node duy nhất (hoặc là head và tail cùng trỏ tới nó)
+                if curr is self.head and curr is self.tail:
+                    self.head = None
+                    self.tail = None
+                # 2. Xóa ở đầu danh sách (nhưng còn >= 2 node)
+                elif curr is self.head:
+                    self.head = curr.next
+                # 3. Xóa ở cuối danh sách (nhưng còn >= 2 node)
+                elif curr is self.tail:
+                    prev.next = None
+                    self.tail = prev
+                # 4. Xóa ở giữa danh sách
+                else:
+                    prev.next = curr.next
+
+                self._size-=1
+                return True  # Dừng ngay -> đảm bảo trùng mã chỉ xóa node đầu tiên
+
+            prev = curr
+            curr = curr.next
+
+        # 5. Không tồn tại
+        return False
